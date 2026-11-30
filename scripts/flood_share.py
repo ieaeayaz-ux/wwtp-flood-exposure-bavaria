@@ -40,6 +40,21 @@ def snapped_bbox(geom, pixel=PIXEL_M):
             math.ceil(ymax / pixel) * pixel)
 
 
+def get_png(params, tries=4):
+    """GET a WMS image; on a failed connection wait 5, 10, 15 s and try again."""
+    for attempt in range(1, tries + 1):
+        try:
+            r = requests.get(WMS_URL, params=params, timeout=30)
+            r.raise_for_status()
+            if "image/png" not in r.headers.get("Content-Type", ""):
+                raise RuntimeError(f"No PNG returned: {r.text[:200]}")
+            return r.content
+        except (requests.RequestException, RuntimeError):
+            if attempt == tries:
+                raise
+            time.sleep(5 * attempt)
+
+
 def flood_mask(layer, bbox, width, height):
     """True where the WMS image is not transparent, i.e. flooded."""
     params = {
@@ -49,11 +64,7 @@ def flood_mask(layer, bbox, width, height):
         "WIDTH": width, "HEIGHT": height,
         "FORMAT": "image/png", "TRANSPARENT": "TRUE",
     }
-    r = requests.get(WMS_URL, params=params, timeout=60)
-    r.raise_for_status()
-    if "image/png" not in r.headers.get("Content-Type", ""):
-        raise RuntimeError(f"No PNG returned for {layer}: {r.text[:200]}")
-    rgba = np.array(Image.open(io.BytesIO(r.content)).convert("RGBA"))
+    rgba = np.array(Image.open(io.BytesIO(get_png(params))).convert("RGBA"))
     return rgba[:, :, 3] > 0
 
 
