@@ -97,25 +97,65 @@ def flood_shares(geom):
     return result
 
 
+def get_png(params, tries=4):
+    """GET a WMS image; on a failed connection wait 5, 10, 15 s and try again."""
+    for attempt in range(1, tries + 1):
+        try:
+            r = requests.get(WMS_URL, params=params, timeout=30)
+            r.raise_for_status()
+            if "image/png" not in r.headers.get("Content-Type", ""):
+                raise RuntimeError(f"No PNG returned: {r.text[:200]}")
+            return r.content
+        except (requests.RequestException, RuntimeError):
+            if attempt == tries:
+                raise
+            time.sleep(5 * attempt)
+
+
+def flood_mask(layer, bbox, width, height):
+    """True where the WMS image is not transparent, i.e. flooded."""
+    params = {
+        "SERVICE": "WMS", "VERSION": "1.3.0", "REQUEST": "GetMap",
+        "LAYERS": layer, "STYLES": "", "CRS": "EPSG:25832",
+        "BBOX": ",".join(f"{v:.2f}" for v in bbox),
+        "WIDTH": width, "HEIGHT": height,
+        "FORMAT": "image/png", "TRANSPARENT": "TRUE",
+    }
+    rgba = np.array(Image.open(io.BytesIO(get_png(params))).convert("RGBA"))
+    return rgba[:, :, 3] > 0
+
 def main(betr_nrs):
     plants = gpd.read_file("data/processed/plant_shapes.gpkg")
     assert plants.crs.to_epsg() == 25832, "plant_shapes must be in EPSG:25832"
     plants["betr_nr"] = plants["betr_nr"].astype("int64")
-    rows = []
-    for nr in betr_nrs:
-        plant = plants[plants["betr_nr"] == nr]
-        if plant.empty:
-            print(f"betr_nr {nr} not found")
-            continue
-        p = plant.iloc[0]
-        row = {"betr_nr": nr, "betr_name": p["betr_name"], "ausbaugr": p["ausbaugr"]}
-        row.update(flood_shares(p.geometry))
-        rows.append(row)
-        print(row)
-    out = Path("results/flood_shares_test.csv")
-    out.parent.mkdir(exist_ok=True)
-    pd.DataFrame(rows).to_csv(out, index=False)
-    print(f"Saved {len(rows)} plants to {out}")
+    Path("results").mkdir(exist_ok=True)
+    if betr_nrs:  # test run on chosen plants, always from scratch
+        plants = plants[plants["betr_nr"].isin(betr_nrs)]
+        out = Path("results/flood_shares_test.csv")
+        out.unlink(missing_ok=True)
+    else:         # full run, resumes where it stopped
+        out = Path("results/flood_shares_all.csv")
+    errors = out.with_name(out.stem + "_errors.csv")
+    errors.unlink(missing_ok=True)  # failed plants are retried on every run
+
+    done = set(pd.read_csv(out)["betr_nr"]) if out.exists() else set()
+    todo = plants[~plants["betr_nr"].isin(done)]
+    print(f"{len(done)} plants already done, {len(todo)} to go")
+
+    for i, (_, p) in enumerate(todo.iterrows(), start=1):
+        row = {"betr_nr": int(p["betr_nr"]), "betr_name": p["betr_name"],
+               "ausbaugr": p["ausbaugr"]}
+        try:
+            row.update(flood_shares(p.geometry))
+            target = out
+        except Exception as e:
+            row["error"] = str(e)[:200]
+            target = errors
+        # write this plant immediately, so a crash loses at most one plant
+        pd.DataFrame([row]).to_csv(target, mode="a", header=not target.exists(), index=False)
+        if i % 50 == 0 or target == errors:
+            print(f"{i}/{len(todo)} {row['betr_name']}: {row.get('error', 'ok')}")
+    print(f"Done. Results in {out}; failures (if any) in {errors}")
 
 
 if __name__ == "__main__":
