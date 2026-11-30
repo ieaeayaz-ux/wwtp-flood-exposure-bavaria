@@ -16,3 +16,4 @@
 - **Data consistency:** size class and capacity agree for all plants except one (Vilsheim, 8,000 PE recorded in size class 2). The analysis uses capacity.
 - **Plant locations:** for 63 plants (3%), the point is identical to the discharge point; these are flagged. Checks against aerial photos showed that points can lie outside small plants (Vilsheim: 17 m) and that one point cannot represent large plants (Nürnberg 1 spans several hundred metres along the Pegnitz).
 - **Plant outlines:** 2,173 unique outlines from OpenStreetMap after merging polygons and closed rings and removing 433 duplicates. 1,378 plants (64%) lie within 50 m of an outline; they hold 91% of capacity. Plants without an outline get a 50 m buffer.
+- Plant shapes: 1,377 OSM outlines (parts combined per plant) and 760 buffers of 50 m; checked: 2,137 unique plants, total capacity unchanged (27,728,653 PE).
