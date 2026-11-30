@@ -17,3 +17,6 @@
 - **Plant locations:** for 63 plants (3%), the point is identical to the discharge point; these are flagged. Checks against aerial photos showed that points can lie outside small plants (Vilsheim: 17 m) and that one point cannot represent large plants (Nürnberg 1 spans several hundred metres along the Pegnitz).
 - **Plant outlines:** 2,173 unique outlines from OpenStreetMap after merging polygons and closed rings and removing 433 duplicates. 1,378 plants (64%) lie within 50 m of an outline; they hold 91% of capacity. Plants without an outline get a 50 m buffer.
 - Plant shapes: 1,377 OSM outlines (parts combined per plant) and 760 buffers of 50 m; checked: 2,137 unique plants, total capacity unchanged (27,728,653 PE).
+- First visual check at Nürnberg 1, the largest plant: the HQ100 area ends at the northern plant boundary along the Pegnitz, while the HQextrem area covers most of the site. The plant is outside the 100-year flood but largely inside the extreme flood.
+
+Flood hazard areas: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (WMS Überschwemmungsgebiete, CC BY 4.0).
