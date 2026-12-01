@@ -52,8 +52,6 @@ def main():
 
     table = summary_table(df)
     table.to_csv("results/summary_table.csv", index=False)
-
-
     print(table.to_string(index=False))
 
     cols = ["betr_nr", "betr_name", "ausbaugr", "area_m2", "share_hqhaeufig",
@@ -66,16 +64,5 @@ def main():
     print(top.to_string(index=False))
 
 
-    if __name__ == "__main__":
+if __name__ == "__main__":
     main()
-
-
-
-
-
-
-
-
-
-
-

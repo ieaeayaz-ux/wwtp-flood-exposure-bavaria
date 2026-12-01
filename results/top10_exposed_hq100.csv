@@ -1,0 +1,11 @@
+betr_nr,betr_name,ausbaugr,area_m2,share_hqhaeufig,share_hq100,share_hqextrem,nesting_filled
+3449,Kläranlage Würzburg,360000.0,59602.0,0.0,0.477,0.862,False
+3031,Kulmbach,270000.0,103587.0,0.0,0.022,0.443,False
+4780,Kläranlage Aschaffenburg,200000.0,51215.0,0.0,0.865,1.0,False
+3443,Kläranlage Elsenfeld,185000.0,45605.0,0.0,0.423,0.95,False
+3353,ZV Obere Iller Sitz Sonthofen,150000.0,57942.0,0.0,0.061,0.073,False
+2169,Neumarkt/Opf.,150000.0,42814.0,0.004,0.035,0.259,False
+3496,Günzburg,110000.0,29096.0,0.001,0.013,0.021,False
+1284,AV Starnberger See Sitz Starnberg,100000.0,94241.0,0.006,0.018,0.299,False
+343,Fürstenfeldbruck,100000.0,7700.0,0.444,0.663,0.769,False
+930,Traunstein,99000.0,35943.0,0.01,0.021,0.874,False
