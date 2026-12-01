@@ -46,7 +46,7 @@ About one in five Bavarian wastewater treatment plants (22%) has at least 1% of 
 - LfU publishes flood hazard maps only for water bodies with a significant flood risk. Plants on unmapped streams appear as not exposed, so the results are a lower bound.
 - For 61 plants a scenario was missing in the LfU data at the plant (e.g. HQextrem not published for that stretch). Gaps were filled with the nesting rule (HQ100 >= HQhäufig, HQextrem >= HQ100) and flagged in `nesting_filled`.
 - The WMS occasionally returned empty images without an error. All plants were therefore run twice and the maximum kept: 8 of 6,411 values differed between runs, all with 0 in one run, so the expected number of values where both runs failed is about 0.01.
-- Flood defences are not yet considered; areas protected by dikes are shown in a separate LfU layer (next step).
+**Flood defences.** 38 plants (0.69 million PE, 2.5% of capacity) lie at least partly in LfU protected areas: behind defences designed for HQ100, dry in a design flood but at residual risk if a defence fails or is overtopped, as at Deggendorf in June 2013. 35 of the 38 lie in the HQextrem hazard area, consistent with defences being overtopped in an extreme flood. The protected-area layer is drawn as hatching, so it is used as a yes/no flag (any hatch pixel inside the plant), not as a share; see `results/protected_hq100.csv`.
 
 
 
