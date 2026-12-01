@@ -52,3 +52,30 @@ def main():
 
     table = summary_table(df)
     table.to_csv("results/summary_table.csv", index=False)
+
+
+    print(table.to_string(index=False))
+
+    cols = ["betr_nr", "betr_name", "ausbaugr", "area_m2", "share_hqhaeufig",
+            "share_hq100", "share_hqextrem", "nesting_filled"]
+    top = (df[df["share_hq100"] >= EXPOSED]
+           .sort_values("ausbaugr", ascending=False)
+           .head(10)[cols])
+    top.to_csv("results/top10_exposed_hq100.csv", index=False)
+    print("\nLargest plants with >= 1% of their area in HQ100:")
+    print(top.to_string(index=False))
+
+
+    if __name__ == "__main__":
+    main()
+
+
+
+
+
+
+
+
+
+
+
