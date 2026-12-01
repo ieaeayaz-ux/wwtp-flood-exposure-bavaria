@@ -39,6 +39,12 @@ A plant counts as exposed when at least 1% of its area lies in the LfU flood haz
 
 About one in five Bavarian wastewater treatment plants (22%) has at least 1% of its area in the LfU 100-year flood hazard area; together these plants hold 7.0 million PE, 25% of the state's treatment capacity. In an extreme flood, plants with 15 million PE, 54% of Bavaria's capacity, are at least partly in the flood hazard area. The largest plants exposed in HQ100 are Würzburg (360,000 PE, 48% of the site), Aschaffenburg (200,000 PE, 87%) and Elsenfeld (185,000 PE, 42%); see `results/top10_exposed_hq100.csv`.
 
+- ## Validation
+
+To check whether the method reflects reality, I compared five wastewater treatment plants documented as flooded in the June 2013 and June 2024 Danube floods (sources: Federal Institute of Hydrology BfG, City of Passau, Passauer Neue Presse; see `results/validation_cases.csv`) with the results. All five are in the HQextrem hazard area, three of them also in HQ100, and Passau and Deggendorf are additionally flagged as lying behind HQ100 flood defences. HQextrem is the right scenario to compare with 2013 because the flood produced record water levels in Passau and Regensburg, so it was larger than an HQ100 event. The protected-area flag also matters because Passau's dam was designed for HQ100, meaning the plant had residual risk behind a defence that could be overtopped or fail. The validation uses only five cases from one river, so it cannot show how well the method works across Bavaria; for two of them the source does not distinguish between the plant and a pumping station. And because I only selected plants known to have flooded, the check shows that the method catches real cases, but it cannot measure false alarms.
+
+
+
 ## Limitations
 
 - The share measures flooded area, not function: whether a plant stops depends on which units flood (blowers, electrical rooms), which this analysis cannot see.
