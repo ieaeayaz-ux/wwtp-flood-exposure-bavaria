@@ -29,6 +29,8 @@ Flood hazard areas: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.baye
 
 ## Results
 
+![Flood exposure of Bavarian wastewater treatment plants](figures/exposure_map_bavaria.png)
+
 A plant counts as exposed when at least 1% of its area lies in the LfU flood hazard area. Full table with thresholds >0%, >=1% and >=10%: `results/summary_table.csv`.
 
 | Scenario | Plants exposed | % of plants | Capacity exposed (PE) | % of capacity |
