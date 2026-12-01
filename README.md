@@ -26,3 +26,31 @@ For each plant, the script requests a transparent PNG of the LfU flood hazard ma
 - 
 
 Flood hazard areas: Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (WMS Überschwemmungsgebiete, CC BY 4.0).
+
+## Results
+
+A plant counts as exposed when at least 1% of its area lies in the LfU flood hazard area. Full table with thresholds >0%, >=1% and >=10%: `results/summary_table.csv`.
+
+| Scenario | Plants exposed | % of plants | Capacity exposed (PE) | % of capacity |
+|---|---|---|---|---|
+| HQhäufig | 192 | 9.0% | 2,317,732 | 8.4% |
+| HQ100 | 475 | 22.2% | 7,013,716 | 25.3% |
+| HQextrem | 612 | 28.6% | 15,002,381 | 54.1% |
+
+About one in five Bavarian wastewater treatment plants (22%) has at least 1% of its area in the LfU 100-year flood hazard area; together these plants hold 7.0 million PE, 25% of the state's treatment capacity. In an extreme flood, plants with 15 million PE, 54% of Bavaria's capacity, are at least partly in the flood hazard area. The largest plants exposed in HQ100 are Würzburg (360,000 PE, 48% of the site), Aschaffenburg (200,000 PE, 87%) and Elsenfeld (185,000 PE, 42%); see `results/top10_exposed_hq100.csv`.
+
+## Limitations
+
+- The share measures flooded area, not function: whether a plant stops depends on which units flood (blowers, electrical rooms), which this analysis cannot see.
+- 760 plants have no OSM outline and are represented by a 50 m buffer around the LfU point. They make up 110 of the 475 exposed plants and 0.7 of the 7.0 million exposed PE.
+- LfU publishes flood hazard maps only for water bodies with a significant flood risk. Plants on unmapped streams appear as not exposed, so the results are a lower bound.
+- For 61 plants a scenario was missing in the LfU data at the plant (e.g. HQextrem not published for that stretch). Gaps were filled with the nesting rule (HQ100 >= HQhäufig, HQextrem >= HQ100) and flagged in `nesting_filled`.
+- The WMS occasionally returned empty images without an error. All plants were therefore run twice and the maximum kept: 8 of 6,411 values differed between runs, all with 0 in one run, so the expected number of values where both runs failed is about 0.01.
+- Flood defences are not yet considered; areas protected by dikes are shown in a separate LfU layer (next step).
+
+
+
+
+
+
+
