@@ -66,6 +66,12 @@ All 47 HQextrem differences and 5 of the 6 HQ100 differences are plants where th
 - Size class and capacity agree for all plants except one (Vilsheim, 8,000 PE recorded in size class 2). The analysis uses capacity.
 - For 63 plants (3%), the plant point is identical to the discharge point; these are flagged. Checks against aerial photos showed that points can lie outside small plants (Vilsheim: 17 m) and that one point cannot represent large plants (Nürnberg 1 spans several hundred metres along the Pegnitz).
 
+  ## Climate-risk disclosure context
+
+Climate-related disclosure frameworks such as the TCFD recommendations, now continued in IFRS S2 and in the EU's ESRS E1 climate standard, split climate risk into transition risk and physical risk. For physical risk, a common metric is the share of an organisation's assets exposed to hazards such as floods. This repository measures that exposure for one asset type, municipal wastewater treatment plants, using official hazard maps: 475 of Bavaria's 2,137 plants (7.0 million PE, 25% of treatment capacity) have at least 1% of their area in the 100-year flood area, 192 of them already in the frequent-flood area, and plants with 15.0 million PE (54% of capacity) are at least partly exposed in an extreme flood. A further 38 plants lie behind defences designed for a 100-year flood, a residual risk that disclosures often leave out.
+
+Two limits apply if the results are read as a disclosure. First, the LfU maps describe today's hazard, not future climate scenarios; HQ100 and HQextrem stand for a common and an extreme event, but not for a changed climate in 2050. Second, the analysis measures flooded area, not financial impact: a plant with a small flooded area can still lose its whole biological treatment if blowers or electrical rooms are flooded, and no damage costs or downtime are estimated here.
+
 ## Limitations
 - The share measures flooded area, not function: whether a plant stops depends on which units flood (blowers, electrical rooms), which this analysis cannot see.
 - 760 plants have no OSM outline and are represented by a 50 m buffer around the LfU point.
