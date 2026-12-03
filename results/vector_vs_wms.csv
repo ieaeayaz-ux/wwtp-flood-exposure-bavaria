@@ -1,0 +1,5 @@
+layer,exposed_both,exposed_vector_only,exposed_wms_only,agreement_pct,mean_abs_diff_share,max_abs_diff_share
+HQhäufig,191,0,1,100.0,0.0,0.002
+HQ100,469,0,6,99.7,0.0011,0.766
+HQextrem,565,1,47,97.8,0.0065,1.0
+"Protected HQ100 (flag, >0%)",35,0,3,99.9,,
